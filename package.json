@@ -1,0 +1,28 @@
+{
+  "name": "xidach-online",
+  "version": "1.0.0",
+  "description": "Game Xì Dách Online trên nền tảng Facebook Instant Games và Web Multiplayer",
+  "main": "server/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test shared/test/rules.test.js"
+  },
+  "keywords": [
+    "xidach",
+    "blackjack",
+    "instant-games",
+    "socket.io",
+    "card-game"
+  ],
+  "author": "vinicorp",
+  "license": "MIT",
+  "dependencies": {
+    "@tweenjs/tween.js": "^25.0.0",
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5",
+    "socket.io-client": "^4.8.4",
+    "three": "^0.187.0"
+  }
+}

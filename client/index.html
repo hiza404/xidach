@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Tiến Lên Miền Nam & Xì Dách Online</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Socket.io client -->
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <div id="app-container">
+
+    <!-- ================= SCREEN 1: SẢNH CHỜ CHÍNH (THEO CHUẨN ẢNH 11) ================= -->
+    <main id="lobby-screen">
+      <div class="scenic-bg-overlay"></div>
+
+      <!-- Cột icon tím bên trái (Theo ảnh 11) -->
+      <div class="lobby-left-col">
+        <!-- Nút Mời bạn -->
+        <button id="btn-lobby-invite" class="btn-purple-circle" title="Mời bạn bè">
+          <span>👤+</span>
+        </button>
+
+        <!-- Nút Quà hàng ngày -->
+        <button id="btn-lobby-gift" class="btn-purple-circle" title="Quà tặng">
+          <span>🎁</span>
+          <span class="purple-timer-sub">16h 13m</span>
+        </button>
+
+        <!-- Nút Xem video nhận Xu -->
+        <button id="btn-lobby-video" class="btn-purple-circle" title="Xem video nhận Xu">
+          <span>▶️</span>
+          <span class="purple-badge-count">7</span>
+          <span class="purple-timer-sub">04h 13m</span>
+        </button>
+
+        <!-- Nút Bảng xếp hạng -->
+        <button id="btn-lobby-trophy" class="btn-purple-circle" title="Bảng xếp hạng">
+          <span>🏆</span>
+        </button>
+
+        <!-- Nút Giải đấu cúp vàng -->
+        <div id="btn-lobby-tournament" class="btn-tournament-left">
+          <span class="purple-badge-count" style="top: 0; right: 0;">1</span>
+          <span class="tournament-trophy-icon">🏆</span>
+          <span class="tournament-text">Giải đấu</span>
+        </div>
+      </div>
+
+      <!-- Cụm 3 Thẻ Lớn ở Giữa (Theo ảnh 11) -->
+      <div class="lobby-center-cards">
+        <!-- Thẻ 1: Chơi Nhanh -->
+        <div id="card-mode-fast" class="mode-card-big mode-card-fast">
+          <div class="mode-card-title">CHƠI NHANH</div>
+          <div class="mode-card-art">🃏</div>
+          <div class="mode-card-btn-fake">VÀO BÀN NGAY</div>
+        </div>
+
+        <!-- Thẻ 2: Chơi Với Bạn -->
+        <div id="card-mode-friends" class="mode-card-big mode-card-friends">
+          <div class="mode-card-title">CHƠI VỚI BẠN</div>
+          <div class="mode-card-art">👥</div>
+          <div class="mode-card-btn-fake">TẠO PHÒNG RIÊNG</div>
+        </div>
+
+        <!-- Thẻ 3: Chọn Bàn -->
+        <div id="card-mode-select" class="mode-card-big mode-card-select">
+          <div class="mode-card-title">CHỌN BÀN</div>
+          <div class="mode-card-art">🎰</div>
+          <div class="mode-card-btn-fake">DANH SÁCH BÀN</div>
+        </div>
+      </div>
+
+      <!-- Cột Profile và Nút Tím bên phải (Theo ảnh 11) -->
+      <div class="lobby-right-col">
+        <!-- Khung Profile người chơi góc trên bên phải -->
+        <div id="btn-open-my-profile" class="user-profile-card-top" title="Xem thông tin người chơi">
+          <div class="user-profile-avatar-box">
+            <span class="user-level-badge">⭐12</span>
+            <img id="my-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=SiêuYêuAnh" alt="Avatar">
+          </div>
+          <div class="user-profile-info-box">
+            <span id="my-name" class="user-profile-name">Siêu Yêu Anh</span>
+            <div class="user-coin-pill">
+              <span class="coin-dollar-icon">$</span>
+              <span id="my-gold" class="coin-amount-val">4,536</span>
+              <button id="btn-open-gold-shop" class="coin-add-btn-green">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột 4 nút tím bên phải -->
+        <div class="right-purple-actions-stack">
+          <button id="btn-open-rules" class="btn-purple-circle" title="Luật chơi">📖</button>
+          <button id="btn-open-friends" class="btn-purple-circle" title="Bạn bè">👥</button>
+          <button id="btn-open-messages" class="btn-purple-circle" title="Tin nhắn">
+            <span>💬</span>
+            <span class="purple-badge-count">2</span>
+          </button>
+          <button id="btn-open-main-menu" class="btn-purple-circle" title="Menu">☰</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= SCREEN 2: BÀN CHƠI (THEO CHUẨN ẢNH 1) ================= -->
+    <main id="table-screen" class="hidden">
+      <!-- Thông tin bàn chơi góc trên bên phải (Ảnh 1) -->
+      <div class="table-room-meta-topright">
+        <div id="table-room-title" class="table-room-title">Xì Dách - Chi Lăng</div>
+        <div id="table-room-bet" class="table-room-bet">Mức cược: 25 xu</div>
+      </div>
+
+      <!-- Nút tím rời bàn góc trên bên phải (Ảnh 1) -->
+      <button id="btn-table-leave" class="btn-purple-circle btn-table-leave-topright" title="Rời bàn">
+        <span>⤴</span>
+      </button>
+
+      <!-- Các nút tím góc dưới bên phải bàn (Ảnh 1) -->
+      <div class="table-bottom-right-actions">
+        <button id="btn-table-chat" class="btn-purple-circle" title="Chat & Sticker">💬</button>
+        <button id="btn-table-menu" class="btn-purple-circle" title="Menu">☰</button>
+      </div>
+
+      <!-- Bàn chơi Oval Nỉ Xanh viền da khâu (Chuẩn ảnh 1) -->
+      <div class="game-table-oval" id="game-table-oval">
+
+        <!-- Banner thông báo lượt giữa bàn -->
+        <div id="round-banner" class="table-notification-toast">
+          <span id="banner-text">Đang chờ ván mới...</span>
+        </div>
+
+        <!-- ================= 6 GHẾ QUANH BÀN OVAL ================= -->
+        <!-- Ghế 0: Nhà Cái (Top Center) -->
+        <div id="seat-0" class="table-seat-slot seat-pos-0">
+          <div class="occupied-seat-card">
+            <span class="seat-banker-crown">👑</span>
+            <div class="seat-avatar-frame">
+              <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Banker" alt="Banker">
+            </div>
+            <span class="seat-player-name-label">Nhà Cái</span>
+            <span class="seat-coin-badge">5,000,000</span>
+            <div id="countdown-ring-0" class="seat-countdown-ring hidden">15</div>
+          </div>
+          <div class="seat-cards-row" id="cards-0"></div>
+          <div id="eval-status-0" class="seat-eval-status-pill hidden"></div>
+        </div>
+
+        <!-- Ghế 1: Bên trái trên -->
+        <div id="seat-1" class="table-seat-slot seat-pos-1">
+          <!-- Khi trống hiện empty-seat-card, khi có người hiện occupied-seat-card -->
+          <div class="empty-seat-card" id="empty-card-1" data-seat="1">
+            <span class="empty-seat-icon">👤+</span>
+          </div>
+          <div class="occupied-seat-card hidden" id="occupied-card-1">
+            <div class="seat-avatar-frame"><img src="" alt=""></div>
+            <span class="seat-player-name-label">Người chơi 1</span>
+            <span class="seat-coin-badge">1,000</span>
+            <span class="seat-bet-val-tag hidden" id="bet-badge-1">25 xu</span>
+            <div id="countdown-ring-1" class="seat-countdown-ring hidden">15</div>
+          </div>
+          <div class="seat-cards-row" id="cards-1"></div>
+          <div id="eval-status-1" class="seat-eval-status-pill hidden"></div>
+          <button class="btn-game-pill btn-pill-reveal hidden" id="btn-check-seat-1" data-seat="1" style="font-size: 10px; padding: 2px 8px; margin-top: 3px;">Xét bài</button>
+        </div>
+
+        <!-- Ghế 2: Bên trái dưới -->
+        <div id="seat-2" class="table-seat-slot seat-pos-2">
+          <div class="empty-seat-card" id="empty-card-2" data-seat="2">
+            <span class="empty-seat-icon">👤+</span>
+          </div>
+          <div class="occupied-seat-card hidden" id="occupied-card-2">
+            <div class="seat-avatar-frame"><img src="" alt=""></div>
+            <span class="seat-player-name-label">Người chơi 2</span>
+            <span class="seat-coin-badge">1,000</span>
+            <span class="seat-bet-val-tag hidden" id="bet-badge-2">25 xu</span>
+            <div id="countdown-ring-2" class="seat-countdown-ring hidden">15</div>
+          </div>
+          <div class="seat-cards-row" id="cards-2"></div>
+          <div id="eval-status-2" class="seat-eval-status-pill hidden"></div>
+          <button class="btn-game-pill btn-pill-reveal hidden" id="btn-check-seat-2" data-seat="2" style="font-size: 10px; padding: 2px 8px; margin-top: 3px;">Xét bài</button>
+        </div>
+
+        <!-- Ghế 3: GHẾ CỦA BẠN (Bottom Center - Xòe bài to nan quạt) -->
+        <div id="seat-3" class="table-seat-slot seat-pos-3">
+          <div class="seat-cards-row" id="cards-3"></div>
+          <div id="eval-status-3" class="seat-eval-status-pill hidden"></div>
+          <div class="occupied-seat-card" id="occupied-card-3" style="margin-top: 4px;">
+            <div class="seat-avatar-frame"><img src="" alt=""></div>
+            <span class="seat-player-name-label">BẠN</span>
+            <span class="seat-coin-badge" id="seat-3-gold">4,536</span>
+            <span class="seat-bet-val-tag hidden" id="bet-badge-3">25 xu</span>
+            <div id="countdown-ring-3" class="seat-countdown-ring hidden">15</div>
+          </div>
+        </div>
+
+        <!-- Ghế 4: Bên phải dưới -->
+        <div id="seat-4" class="table-seat-slot seat-pos-4">
+          <div class="empty-seat-card" id="empty-card-4" data-seat="4">
+            <span class="empty-seat-icon">👤+</span>
+          </div>
+          <div class="occupied-seat-card hidden" id="occupied-card-4">
+            <div class="seat-avatar-frame"><img src="" alt=""></div>
+            <span class="seat-player-name-label">Người chơi 4</span>
+            <span class="seat-coin-badge">1,000</span>
+            <span class="seat-bet-val-tag hidden" id="bet-badge-4">25 xu</span>
+            <div id="countdown-ring-4" class="seat-countdown-ring hidden">15</div>
+          </div>
+          <div class="seat-cards-row" id="cards-4"></div>
+          <div id="eval-status-4" class="seat-eval-status-pill hidden"></div>
+          <button class="btn-game-pill btn-pill-reveal hidden" id="btn-check-seat-4" data-seat="4" style="font-size: 10px; padding: 2px 8px; margin-top: 3px;">Xét bài</button>
+        </div>
+
+        <!-- Ghế 5: Bên phải trên -->
+        <div id="seat-5" class="table-seat-slot seat-pos-5">
+          <div class="empty-seat-card" id="empty-card-5" data-seat="5">
+            <span class="empty-seat-icon">👤+</span>
+          </div>
+          <div class="occupied-seat-card hidden" id="occupied-card-5">
+            <div class="seat-avatar-frame"><img src="" alt=""></div>
+            <span class="seat-player-name-label">Người chơi 5</span>
+            <span class="seat-coin-badge">1,000</span>
+            <span class="seat-bet-val-tag hidden" id="bet-badge-5">25 xu</span>
+            <div id="countdown-ring-5" class="seat-countdown-ring hidden">15</div>
+          </div>
+          <div class="seat-cards-row" id="cards-5"></div>
+          <div id="eval-status-5" class="seat-eval-status-pill hidden"></div>
+          <button class="btn-game-pill btn-pill-reveal hidden" id="btn-check-seat-5" data-seat="5" style="font-size: 10px; padding: 2px 8px; margin-top: 3px;">Xét bài</button>
+        </div>
+
+        <!-- Cụm chọn mức cược (Pha Đặt Cược 1x, 2x, 5x) -->
+        <div id="bet-panel" class="table-bet-pill-bar hidden">
+          <span style="font-size: 12px; font-weight: bold; color: #ffd700; margin-right: 4px;">CƯỢC:</span>
+          <button class="btn-bet-radio-pill active" data-mult="1">1x (25 xu)</button>
+          <button class="btn-bet-radio-pill" data-mult="2">2x (50 xu)</button>
+          <button class="btn-bet-radio-pill" data-mult="5">5x (125 xu)</button>
+        </div>
+
+        <!-- Cụm nút thao tác của Bạn (Rút Bài / Dằn Bài) -->
+        <div id="action-panel" class="table-action-pill-bar hidden">
+          <button id="btn-hit" class="btn-game-pill btn-pill-hit">
+            <span>🃏</span> RÚT BÀI
+          </button>
+          <button id="btn-stand" class="btn-game-pill btn-pill-stand">
+            <span>🛑</span> DẰN BÀI
+          </button>
+          <button id="btn-banker-hit" class="btn-game-pill btn-pill-hit hidden">
+            <span>🃏</span> RÚT (CÁI)
+          </button>
+          <button id="btn-reveal-all" class="btn-game-pill btn-pill-reveal hidden">
+            <span>🔍</span> XÉT TẤT CẢ
+          </button>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ================= MODAL 1: MENU POPUP (THEO CHUẨN ẢNH 8) ================= -->
+    <div id="modal-menu" class="modal-overlay hidden">
+      <div class="cream-modal-box menu-modal-content">
+        <div class="modal-header-banner-tab">MENU</div>
+        <button id="btn-menu-support" class="btn-menu-pill-large pill-pink">
+          <span>🎧</span> HỖ TRỢ
+        </button>
+        <button id="btn-menu-sound" class="btn-menu-pill-large pill-green">
+          <span>🔊</span> ÂM THANH
+        </button>
+        <button id="btn-menu-wheel" class="btn-menu-pill-large pill-blue">
+          <span>🎡</span> VÒNG QUAY MAY MẮN
+        </button>
+        <button id="btn-menu-messages" class="btn-menu-pill-large pill-orange">
+          <span>✉️</span> TIN NHẮN
+        </button>
+        <button id="btn-menu-invite" class="btn-menu-pill-large pill-magenta">
+          <span>👤+</span> MỜI CHƠI
+        </button>
+        <button class="modal-close-red-x" data-close="modal-menu">&times;</button>
+      </div>
+    </div>
+
+    <!-- ================= MODAL 2: TẠO BÀN (THEO CHUẨN ẢNH 3) ================= -->
+    <div id="modal-create-table" class="modal-overlay hidden">
+      <div class="cream-modal-box create-table-modal-content">
+        <div class="modal-header-banner-tab">TẠO BÀN</div>
+        <div style="font-weight: 900; font-size: 16px; color: #8c4c20; margin-bottom: 12px;">CHỌN MỨC CƯỢC:</div>
+        
+        <div class="bet-grid-radios">
+          <label class="bet-radio-label"><input type="radio" name="create-bet" value="5"> 5 xu</label>
+          <label class="bet-radio-label"><input type="radio" name="create-bet" value="10"> 10 xu</label>
+          <label class="bet-radio-label"><input type="radio" name="create-bet" value="25" checked> 25 xu</label>
+          <label class="bet-radio-label"><input type="radio" name="create-bet" value="50"> 50 xu</label>
+          <label class="bet-radio-label"><input type="radio" name="create-bet" value="100"> 100 xu</label>
+          <label class="bet-radio-label"><input type="radio" name="create-bet" value="250"> 250 xu</label>
+          <label class="bet-radio-label"><input type="radio" name="create-bet" value="500"> 500 xu</label>
+          <label class="bet-radio-label"><input type="radio" name="create-bet" value="1000"> 1.000 xu</label>
+          <label class="bet-radio-label"><input type="radio" name="create-bet" value="2500"> 2.500 xu</label>
+          <label class="bet-radio-label"><input type="radio" name="create-bet" value="5000"> 5.000 xu</label>
+          <label class="bet-radio-label"><input type="radio" name="create-bet" value="10000"> 10k xu</label>
+          <label class="bet-radio-label"><input type="radio" name="create-bet" value="25000"> 25k xu</label>
+        </div>
+
+        <button id="btn-submit-create-table" class="btn-game-pill btn-pill-hit" style="margin: 0 auto; width: 140px; justify-content: center;">
+          TẠO BÀN
+        </button>
+
+        <button class="modal-close-red-x" data-close="modal-create-table">&times;</button>
+      </div>
+    </div>
+
+    <!-- ================= MODAL 3: CHỌN PHÒNG LỊCH SỬ (THEO CHUẨN ẢNH 9) ================= -->
+    <div id="modal-rooms-ancient" class="modal-overlay hidden">
+      <div class="cream-modal-box rooms-modal-content">
+        <div class="modal-header-banner-tab">CHỌN PHÒNG</div>
+        <div style="font-weight: 900; font-size: 16px; color: #8c4c20; margin-bottom: 8px;">CÁC PHÒNG CHƠI DÂN GIAN:</div>
+        
+        <div class="rooms-grid-3x3">
+          <div class="room-card-ancient" data-room="Chi Lăng" data-bet="25">
+            <div class="room-ancient-icon">🛖</div>
+            <div class="room-ancient-name">Chi Lăng</div>
+            <div class="room-ancient-sub">142 bàn • 403 người</div>
+          </div>
+          <div class="room-card-ancient" data-room="Bạch Đằng" data-bet="50">
+            <div class="room-ancient-icon">🎪</div>
+            <div class="room-ancient-name">Bạch Đằng</div>
+            <div class="room-ancient-sub">144 bàn • 406 người</div>
+          </div>
+          <div class="room-card-ancient" data-room="Hàm Tử" data-bet="100">
+            <div class="room-ancient-icon">🏯</div>
+            <div class="room-ancient-name">Hàm Tử</div>
+            <div class="room-ancient-sub">144 bàn • 379 người</div>
+          </div>
+          <div class="room-card-ancient" data-room="Nam Quan" data-bet="25">
+            <div class="room-ancient-icon">🏔️</div>
+            <div class="room-ancient-name">Nam Quan</div>
+            <div class="room-ancient-sub">143 bàn • 373 người</div>
+          </div>
+          <div class="room-card-ancient" data-room="Đống Bộ Đầu" data-bet="50">
+            <div class="room-ancient-icon">🏰</div>
+            <div class="room-ancient-name">Đống Bộ Đầu</div>
+            <div class="room-ancient-sub">143 bàn • 381 người</div>
+          </div>
+          <div class="room-card-ancient" data-room="Chương Dương" data-bet="100">
+            <div class="room-ancient-icon">🏘️</div>
+            <div class="room-ancient-name">Chương Dương</div>
+            <div class="room-ancient-sub">142 bàn • 378 người</div>
+          </div>
+          <div class="room-card-ancient" data-room="Xương Giang" data-bet="250">
+            <div class="room-ancient-icon">🏛️</div>
+            <div class="room-ancient-name">Xương Giang</div>
+            <div class="room-ancient-sub">143 bàn • 382 người</div>
+          </div>
+          <div class="room-card-ancient" data-room="Bình Lệ Nguyên" data-bet="500">
+            <div class="room-ancient-icon">🏠</div>
+            <div class="room-ancient-name">Bình Lệ Nguyên</div>
+            <div class="room-ancient-sub">144 bàn • 405 người</div>
+          </div>
+          <div class="room-card-ancient" data-room="Bình Than" data-bet="1000">
+            <div class="room-ancient-icon">🏯</div>
+            <div class="room-ancient-name">Bình Than</div>
+            <div class="room-ancient-sub">330 bàn • 1032 người</div>
+          </div>
+        </div>
+
+        <button class="modal-close-red-x" data-close="modal-rooms-ancient">&times;</button>
+      </div>
+    </div>
+
+    <!-- ================= MODAL 4: THÔNG TIN NGƯỜI CHƠI (THEO CHUẨN ẢNH 5) ================= -->
+    <div id="modal-player-profile" class="modal-overlay hidden">
+      <div class="cream-modal-box profile-modal-content">
+        <div class="modal-header-banner-tab">THÔNG TIN</div>
+        <div style="display: flex; gap: 14px; align-items: center; margin-bottom: 12px;">
+          <div class="user-profile-avatar-box" style="width: 58px; height: 58px;">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=SiêuYêuAnh" alt="Avatar">
+          </div>
+          <div>
+            <div style="font-weight: 900; font-size: 16px; color: #8c4c20;">Siêu Yêu Anh</div>
+            <div style="font-size: 12px; color: #7f8c8d;">Thần bài cấp 2 • ⭐ Cấp 12</div>
+            <div style="font-size: 13px; font-weight: bold; color: #d35400; margin-top: 2px;">🪙 4,536 xu</div>
+          </div>
+        </div>
+
+        <table class="profile-stats-table">
+          <thead>
+            <tr>
+              <th>Thắng</th>
+              <th>Hòa</th>
+              <th>Thua</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color: #27ae60; font-weight: bold;">2,664</td>
+              <td style="color: #7f8c8d; font-weight: bold;">0</td>
+              <td style="color: #e74c3c; font-weight: bold;">2,951</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="display: flex; justify-content: center; gap: 12px; margin-top: 14px;">
+          <button class="btn-game-pill btn-pill-hit" style="font-size: 13px; padding: 6px 20px;">CẬP NHẬT</button>
+        </div>
+
+        <button class="modal-close-red-x" data-close="modal-player-profile">&times;</button>
+      </div>
+    </div>
+
+    <!-- ================= MODAL 5: THÊM XU / SHOP (THEO CHUẨN ẢNH 6) ================= -->
+    <div id="modal-shop-gold" class="modal-overlay hidden">
+      <div class="cream-modal-box" style="width: 320px; padding: 20px 20px 44px; text-align: center;">
+        <div class="modal-header-banner-tab">THÊM XU</div>
+        <div style="font-weight: 900; font-size: 16px; color: #8c4c20; margin-bottom: 16px;">GÓI XU TÂN THỦ</div>
+
+        <div style="background: #fff; border: 1px solid #d5c4a1; border-radius: 8px; padding: 12px; margin-bottom: 10px; cursor: pointer;">
+          <div style="font-size: 24px;">💰</div>
+          <div style="font-weight: 900; color: #d35400;">7,300 coin</div>
+          <div style="font-size: 12px; color: #7f8c8d;">51.659 đ (Quà tặng)</div>
+        </div>
+
+        <button id="btn-claim-free-coins" class="btn-game-pill btn-pill-hit" style="width: 100%; justify-content: center; margin-top: 10px;">
+          🎁 Nhận 5,000 Xu Miễn Phí
+        </button>
+
+        <button class="modal-close-red-x" data-close="modal-shop-gold">&times;</button>
+      </div>
+    </div>
+
+    <!-- ================= MODAL 6: BẠN BÈ (THEO CHUẨN ẢNH 7) ================= -->
+    <div id="modal-friends-list" class="modal-overlay hidden">
+      <div class="cream-modal-box" style="width: 480px; padding: 20px 24px 44px;">
+        <div class="modal-header-banner-tab">BẠN BÈ</div>
+        <div style="font-weight: 900; font-size: 15px; color: #8c4c20; margin-bottom: 10px;">DANH SÁCH BẠN FACEBOOK</div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow-y: auto;">
+          <div style="display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 6px 12px; border-radius: 6px; border: 1px solid #eee;">
+            <span style="font-weight: bold; font-size: 13px;">Dương</span>
+            <button class="btn-game-pill btn-pill-reveal" style="font-size: 11px; padding: 4px 12px;">Gọi bạn</button>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 6px 12px; border-radius: 6px; border: 1px solid #eee;">
+            <span style="font-weight: bold; font-size: 13px;">Trang</span>
+            <button class="btn-game-pill btn-pill-reveal" style="font-size: 11px; padding: 4px 12px;">Gọi bạn</button>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 6px 12px; border-radius: 6px; border: 1px solid #eee;">
+            <span style="font-weight: bold; font-size: 13px;">Dung</span>
+            <button class="btn-game-pill btn-pill-reveal" style="font-size: 11px; padding: 4px 12px;">Gọi bạn</button>
+          </div>
+        </div>
+
+        <button class="modal-close-red-x" data-close="modal-friends-list">&times;</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Client Application Script -->
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

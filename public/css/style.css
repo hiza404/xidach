@@ -1,0 +1,3146 @@
+/* ==========================================================================
+   XÌ DÁCH ONLINE 3D - TIẾN LÊN STYLE (CHUẨN 100% THEO 11 ẢNH REFERENCE)
+   Tối ưu cho Facebook Instant Games (Landscape) & Web Browser
+   ========================================================================== */
+
+:root {
+  --wood-bg-dark: #220e04;
+  --wood-bg-light: #3e1b09;
+  --cream-modal-bg: #f8eed6;
+  --cream-modal-card: #fffcf2;
+  --purple-circle-top: #af52de;
+  --purple-circle-bot: #7e22ce;
+  --btn-green-top: #2ecc71;
+  --btn-green-bot: #27ae60;
+  --btn-red-top: #e74c3c;
+  --btn-red-bot: #c0392b;
+  --btn-orange-top: #ff9800;
+  --btn-orange-bot: #e65100;
+  --gold-border: #ffd700;
+  --gold-text: #f1c40f;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #1a0a03;
+  color: #fff;
+}
+
+#app-container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   THREE.JS 3D CANVAS LAYER (BÀN CHƠI 3D VÀ CÁC LÁ BÀI BAY)
+   ========================================================================== */
+#threejs-canvas-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   SCREEN 1: SẢNH CHỜ CHÍNH (MAIN LOBBY - CHUẨN ẢNH 11)
+   ========================================================================== */
+#lobby-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 20;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 32px;
+  overflow: hidden;
+}
+
+/* Nền phong cảnh nhiệt đới SVG */
+.scenic-bg-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.scenic-svg-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Cột icon tím bên trái (Left Column) */
+.lobby-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  z-index: 10;
+}
+
+.left-item-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+/* Nút tím tròn nổi 3D (Đặc trưng GameVH) */
+.btn-purple-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--purple-circle-top) 0%, var(--purple-circle-bot) 100%);
+  border: 2.5px solid #ffffff;
+  color: #ffffff;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.5);
+  position: relative;
+  transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  pointer-events: auto;
+}
+
+.btn-purple-circle:hover {
+  transform: scale(1.12);
+  filter: brightness(1.08);
+}
+
+.btn-purple-circle:active {
+  transform: scale(0.94);
+}
+
+.icon-white-drop {
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
+}
+
+.purple-badge-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #e74c3c;
+  color: #fff;
+  border: 2px solid #fff;
+  font-size: 11px;
+  font-weight: 900;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+
+.gold-timer-badge {
+  background: rgba(18, 9, 3, 0.85);
+  border: 1.5px solid #d4af37;
+  color: #ffd700;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+  white-space: nowrap;
+}
+
+/* Nút Giải Đấu Cúp Vàng (Theo Ảnh 11) */
+.btn-tournament-illustrated {
+  width: 60px;
+  height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.15s;
+  pointer-events: auto;
+}
+
+.btn-tournament-illustrated:hover {
+  transform: scale(1.12);
+}
+
+.tournament-badge-red {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  background: #e74c3c;
+  color: #fff;
+  border: 1.5px solid #fff;
+  font-size: 10px;
+  font-weight: 900;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tournament-gold-trophy {
+  font-size: 32px;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5));
+}
+
+.tournament-label-text {
+  font-size: 10px;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 1px 3px #000, 0 0 4px #e65100;
+  margin-top: -2px;
+}
+
+/* ==========================================================================
+   CỤM 3 THẺ CHẾ ĐỘ 3D Ở GIỮA SẢNH (THEO ẢNH 11)
+   ========================================================================== */
+.lobby-center-cards {
+  display: flex;
+  gap: 24px;
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  max-width: 820px;
+}
+
+.mode-card-3d {
+  width: 215px;
+  height: 310px;
+  border-radius: 20px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px 14px 16px 14px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s;
+  pointer-events: auto;
+}
+
+.mode-card-3d:hover {
+  transform: translateY(-10px) scale(1.04);
+  box-shadow: 0 20px 38px rgba(0, 0, 0, 0.7), inset 0 2px 6px rgba(255, 255, 255, 0.8);
+}
+
+.mode-card-3d:active {
+  transform: translateY(-2px) scale(0.98);
+}
+
+/* Thẻ 1: Chơi Nhanh (Màu Cam Vàng Rực Rỡ) */
+.mode-card-fast {
+  background: linear-gradient(180deg, #ffb300 0%, #ff8f00 45%, #e65100 100%);
+  border: 3.5px solid #ffe082;
+}
+
+/* Thẻ 2: Chơi Với Bạn (Màu Xanh Dương Đậm) */
+.mode-card-friends {
+  background: linear-gradient(180deg, #29b6f6 0%, #0288d1 45%, #01579b 100%);
+  border: 3.5px solid #81d4fa;
+}
+
+/* Thẻ 3: Chọn Bàn (Màu Hồng Cánh Sen Ruby) */
+.mode-card-select {
+  background: linear-gradient(180deg, #ec407a 0%, #c2185b 45%, #880e4f 100%);
+  border: 3.5px solid #f48fb1;
+}
+
+/* Header pill trên đầu thẻ */
+.mode-card-header-pill {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 18px;
+  padding: 6px 12px;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.4);
+}
+
+/* Khung tranh minh họa ở giữa */
+.mode-card-art-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 6px 0;
+}
+
+.card-art-svg {
+  width: 145px;
+  height: 145px;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+}
+
+/* Nút pill bấm phía dưới thẻ */
+.mode-card-bottom-pill {
+  background: linear-gradient(180deg, #ffffff 0%, #e0e0e0 100%);
+  color: #212121;
+  font-size: 13px;
+  font-weight: 900;
+  padding: 8px 12px;
+  border-radius: 16px;
+  border: 1.5px solid #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  text-shadow: none;
+  transition: transform 0.15s;
+}
+
+.mode-card-3d:hover .mode-card-bottom-pill {
+  background: #ffd54f;
+  color: #3e2723;
+}
+
+/* ==========================================================================
+   CỘT PHẢI: PROFILE VÀ 4 NÚT TÍM (THEO ẢNH 11)
+   ========================================================================== */
+.lobby-right-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 20px;
+  z-index: 10;
+}
+
+/* Khung Profile người chơi góc trên bên phải */
+.user-profile-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(180deg, #3d1c08 0%, #1e0c03 100%);
+  border: 2px solid #d4af37;
+  border-radius: 10px;
+  padding: 5px 12px 5px 6px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.6);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.15s;
+}
+
+.user-profile-card-top:hover {
+  transform: scale(1.04);
+}
+
+.user-profile-avatar-box {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid #ffd700;
+  background: #111;
+}
+
+.user-profile-avatar-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.user-level-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #f1c40f;
+  color: #000;
+  font-size: 9px;
+  font-weight: 900;
+  padding: 1px 4px;
+  border-radius: 0 0 4px 0;
+  border-right: 1px solid #fff;
+  border-bottom: 1px solid #fff;
+}
+
+.user-level-bar-green {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 75%;
+  height: 4px;
+  background: #2ecc71;
+}
+
+.user-profile-info-box {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.user-profile-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  max-width: 100px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 2px #000;
+}
+
+.user-coin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #000000;
+  border: 1px solid #8c4c20;
+  border-radius: 14px;
+  padding: 2px 7px;
+}
+
+.coin-dollar-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #f39c12;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.coin-amount-val {
+  font-size: 12px;
+  font-weight: 800;
+  color: #f1c40f;
+}
+
+.coin-add-btn-green {
+  background: #2ecc71;
+  border: 1px solid #a8e6cf;
+  color: #fff;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.coin-add-btn-green:hover {
+  transform: scale(1.15);
+}
+
+.right-purple-actions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   SCREEN 2: MÀN HÌNH BÀN CHƠI CHÍNH 3D (GAME TABLE - CHUẨN ẢNH 1)
+   ========================================================================== */
+#table-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10;
+  background: transparent; /* Nền trong suốt để lộ bàn 3D WebGL Three.js chân thực */
+  pointer-events: none; /* Cho phép sự kiện xuyên qua Three.js */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Header thông tin bàn chơi góc trên bên phải (Ảnh 1) */
+.table-room-meta-topright {
+  position: absolute;
+  top: 16px;
+  right: 76px;
+  text-align: right;
+  z-index: 20;
+  pointer-events: auto;
+}
+
+.table-room-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 2px 4px #000;
+}
+
+.table-room-bet {
+  font-size: 12px;
+  font-weight: bold;
+  color: #ffd700;
+  text-shadow: 0 1px 3px #000;
+}
+
+/* Nút thoát / rời bàn chơi góc trên bên phải (Đồng bộ 100% màu sắc và kiểu dáng với nút menu/chat) */
+.btn-leave-topright {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  z-index: 30;
+}
+
+.icon-leave-door {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+}
+
+.icon-leave-door svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Nút thoát cũ (giữ tương thích) */
+.btn-cartoon-leave-game {
+  display: none;
+}
+
+/* Các nút góc dưới bên phải bàn chơi */
+.table-bottom-right-actions {
+  position: absolute;
+  bottom: 16px;
+  right: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 30;
+  pointer-events: auto;
+}
+
+/* Vùng căn chỉnh các ghế 2D trên nền bàn 3D */
+.game-table-oval-container {
+  position: relative;
+  width: 86vw;
+  height: 84vh;
+  max-width: 1100px;
+  max-height: 680px;
+  pointer-events: none;
+}
+
+/* Tổng số xu cược đặt gọn gàng ngay dưới bộ bài trung tâm (Chỉ cần bộ bài và tổng số xu) */
+.table-center-pot.table-pot-compact-badge {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(18, 10, 4, 0.94);
+  border: 1.5px solid #ffd700;
+  border-radius: 12px;
+  padding: 2px 10px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.75), 0 0 10px rgba(255, 215, 0, 0.4);
+  z-index: 25;
+  pointer-events: auto;
+  cursor: default;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.table-center-pot.table-pot-compact-badge:hover {
+  transform: translateX(-50%) scale(1.05);
+}
+
+.pot-coin-icon {
+  font-size: 13px;
+  line-height: 1;
+}
+
+.table-center-pot.table-pot-compact-badge .pot-amount-val {
+  font-size: 13px;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 0 6px #ffd700, 0 1px 2px #000;
+  letter-spacing: 0.3px;
+}
+
+.jackpot-badge-pill {
+  background: #d32f2f;
+  border: 1px solid #ffd700;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 900;
+  padding: 1px 5px;
+  border-radius: 6px;
+  margin-left: 4px;
+  animation: pulseJackpot 1s infinite alternate;
+}
+
+@keyframes pulseJackpot {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); box-shadow: 0 0 10px #ff5252; }
+}
+
+/* Toast thông báo giữa bàn (Nằm ở viền gỗ trên cùng, tuyệt đối không che Nhà Cái) */
+.table-notification-toast {
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(10, 5, 2, 0.94);
+  border: 1.5px solid #ffd700;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 18px;
+  border-radius: 16px;
+  z-index: 40;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  pointer-events: auto;
+  white-space: nowrap;
+}
+
+/* ================= 6 GHẾ (SEATS TRÊN BÀN CHƠI CHUẨN ẢNH 1) ================= */
+.table-seat-slot {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 25;
+  pointer-events: auto;
+}
+
+/* Tọa độ 6 ghế bám theo bàn Oval 3D - Tối ưu khoảng cách tuyệt đối không đè nhau */
+.seat-pos-0 {
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+} /* Nhà Cái (Đầu bàn - avatar nhỏ gọn trên viền gỗ) */
+
+.seat-pos-0 .occupied-seat-card {
+  width: 50px;
+  height: auto;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.seat-pos-0 .seat-avatar-frame {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid #ffd700;
+}
+
+.seat-pos-0 .seat-player-name-label {
+  font-size: 10px;
+  color: #ffd700;
+  margin-top: 1px;
+  text-shadow: 0 1px 3px #000;
+  background: rgba(0, 0, 0, 0.65);
+  padding: 1px 6px;
+  border-radius: 8px;
+}
+
+.seat-pos-0 .seat-coin-badge {
+  display: none !important;
+}
+
+.seat-pos-1 { top: 20%; left: 24px; } /* Ghế 1: Trái trên */
+.seat-pos-2 { bottom: 22%; left: 32px; } /* Ghế 2: Trái dưới */
+.seat-pos-3 {
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+} /* Ghế 3: BẠN (Đáy bàn) */
+.seat-pos-4 { bottom: 22%; right: 32px; } /* Ghế 4: Phải dưới */
+.seat-pos-5 { top: 20%; right: 24px; } /* Ghế 5: Phải trên */
+
+/* Thẻ ghế trống (Bo góc màu be viền vàng có bóng silhouette trắng 👤+ chuẩn ảnh 1) */
+.empty-seat-card {
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(180deg, #f5ede0 0%, #e8dcce 100%);
+  border: 2px solid #d4af37;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 5px 12px rgba(0,0,0,0.55);
+  transition: transform 0.15s;
+}
+
+.empty-seat-card:hover {
+  transform: scale(1.12);
+  border-color: #ffd700;
+}
+
+.empty-seat-icon {
+  font-size: 24px;
+  color: #ffffff;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.4));
+}
+
+/* Khung ghế có người ngồi (Avatar + Tên + Số dư + Cược) */
+.occupied-seat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.seat-banker-crown {
+  font-size: 18px;
+  margin-bottom: -4px;
+  filter: drop-shadow(0 2px 4px #000);
+  z-index: 2;
+}
+
+.seat-avatar-frame {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  border: 2px solid #ffd700;
+  overflow: hidden;
+  background: #111;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+}
+
+.seat-pos-3 .seat-avatar-frame {
+  width: 52px;
+  height: 52px;
+}
+
+.seat-avatar-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.seat-player-name-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-top: 2px;
+  text-shadow: 0 1px 3px #000;
+  max-width: 86px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.seat-coin-badge {
+  background: rgba(0, 0, 0, 0.85);
+  border: 1px solid #d4af37;
+  color: #ffd700;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 8px;
+  margin-top: 2px;
+}
+
+.seat-bet-val-tag {
+  background: linear-gradient(180deg, #ff8f00 0%, #e65100 100%);
+  border: 1px solid #ffd700;
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 900;
+  padding: 1px 7px;
+  border-radius: 8px;
+  margin-top: 2px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  white-space: nowrap;
+}
+
+/* Hiệu ứng viền sáng nổi bật khi ghế đang tới lượt rút bài */
+.occupied-seat-card.active-turn .seat-avatar-frame {
+  border-color: #00ffcc !important;
+  box-shadow: 0 0 16px rgba(0, 255, 204, 0.9), 0 5px 12px rgba(0, 0, 0, 0.7) !important;
+}
+
+.occupied-seat-card.active-turn .seat-player-name-label {
+  color: #00ffcc !important;
+  text-shadow: 0 0 8px rgba(0, 255, 204, 0.8), 0 1px 3px #000 !important;
+}
+
+/* Vòng đếm ngược đỏ quanh ghế khi tới lượt (Ảnh 1) */
+.seat-countdown-ring {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff5252 0%, #c62828 100%);
+  border: 1.5px solid #ffffff;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.7), 0 0 8px rgba(255, 82, 82, 0.8);
+  z-index: 35;
+  animation: pulseCountdownRing 1s infinite alternate;
+}
+
+@keyframes pulseCountdownRing {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); box-shadow: 0 0 12px rgba(255, 82, 82, 1); }
+}
+
+/* Pill hiển thị điểm số và thế bài - Định vị tuyệt đối trên từng cụm bài */
+.seat-eval-status-pill {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.92);
+  border: 1.5px solid #2ecc71;
+  color: #2ecc71;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 2px 10px;
+  border-radius: 12px;
+  white-space: nowrap;
+  z-index: 40;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.7);
+  pointer-events: none;
+}
+
+.seat-pos-0 .seat-eval-status-pill {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  font-size: 10px;
+  padding: 1px 8px;
+  margin-top: 2px;
+}
+
+.seat-pos-1 .seat-eval-status-pill {
+  top: 60px;
+  left: 120px;
+}
+
+.seat-pos-2 .seat-eval-status-pill {
+  top: 54px;
+  left: 120px;
+}
+
+.seat-pos-3 .seat-eval-status-pill {
+  position: relative;
+  top: auto;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 2px 10px;
+  border-radius: 12px;
+  z-index: 40;
+  margin-bottom: 6px;
+}
+
+.seat-pos-4 .seat-eval-status-pill {
+  top: 54px;
+  right: 120px;
+}
+
+.seat-pos-5 .seat-eval-status-pill {
+  top: 60px;
+  right: 120px;
+}
+
+.seat-eval-status-pill.quac {
+  border-color: #e74c3c;
+  color: #e74c3c;
+}
+
+.seat-eval-status-pill.xidach,
+.seat-eval-status-pill.xibang,
+.seat-eval-status-pill.ngulinh {
+  border-color: #ffd700;
+  color: #ffd700;
+  background: #5d0909;
+}
+
+/* ================= CỌC BÀI CHIA GIỮA BÀN (TABLE CENTER DECK) ================= */
+.table-center-deck-stack {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 48px;
+  z-index: 20;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7));
+}
+
+.deck-card-layer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  background: #7a0c16;
+  border: 1px solid #ffd700;
+}
+
+.deck-card-layer.layer-2 {
+  top: -3px;
+  left: -2px;
+  transform: rotate(-3deg);
+}
+
+.deck-card-layer.layer-1 {
+  top: -1.5px;
+  left: -1px;
+  transform: rotate(2deg);
+}
+
+.deck-card-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+.deck-card-top img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ================= VÙNG HIỂN THỊ CÁC LÁ BÀI 6 GHẾ (CARD FAN CONTAINERS) ================= */
+.seat-cards-fan {
+  position: absolute;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  z-index: 35;
+  pointer-events: auto;
+  transition: all 0.2s ease;
+}
+
+/* Ghế 0: Nhà Cái */
+.cards-fan-0 {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  gap: -14px;
+}
+
+/* Ghế 1: Phía trái trên (bài đặt bên phải avatar, cách 120px tuyệt đối không đè avatar/ring) */
+.cards-fan-1 {
+  top: 0px;
+  left: 120px;
+  gap: -14px;
+}
+
+/* Ghế 2: Phía trái dưới (bài đặt bên phải avatar, cách 120px) */
+.cards-fan-2 {
+  top: 0px;
+  left: 120px;
+  gap: -14px;
+}
+
+/* Ghế 3: GHẾ CỦA BẠN (Đáy bàn - nằm phía trên điểm số và avatar trong flex column tự nhiên) */
+.cards-fan-3 {
+  position: relative;
+  top: auto;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  gap: 5px;
+  perspective: 1000px;
+  z-index: 35;
+}
+
+/* Ghế 4: Phía phải dưới (bài đặt bên trái avatar, cách 120px tuyệt đối không đè) */
+.cards-fan-4 {
+  top: 0px;
+  right: 120px;
+  gap: -14px;
+}
+
+/* Ghế 5: Phía phải trên (bài đặt bên trái avatar, cách 120px) */
+.cards-fan-5 {
+  top: 0px;
+  right: 120px;
+  gap: -14px;
+}
+
+/* ================= CHI TIẾT TỪNG LÁ BÀI (GAME CARD ITEM) ================= */
+.game-card-item {
+  position: relative;
+  width: 38px;
+  height: 55px;
+  border-radius: 6px;
+  perspective: 800px;
+  cursor: pointer;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Kích thước bài cho Ghế 3 của người chơi (To rõ, dễ nhìn chuẩn mobile & desktop) */
+.cards-fan-3 .game-card-item {
+  width: 52px;
+  height: 76px;
+  border-radius: 8px;
+  transform-origin: bottom center;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+}
+
+.cards-fan-3 .game-card-item:hover {
+  transform: translateY(-8px) scale(1.05) !important;
+  z-index: 50 !important;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.8)) brightness(1.06);
+}
+
+/* Thẻ lật 3D (Inner) */
+.game-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease;
+  border-radius: inherit;
+}
+
+.game-card-item.is-hidden .game-card-inner {
+  transform: rotateY(180deg);
+}
+
+.game-card-item.is-revealed .game-card-inner {
+  transform: rotateY(0deg);
+}
+
+.game-card-front,
+.game-card-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  box-shadow: inset 0 0 1px rgba(0,0,0,0.3);
+}
+
+.game-card-front {
+  transform: rotateY(0deg);
+  background: #ffffff;
+}
+
+.game-card-back {
+  transform: rotateY(180deg);
+  background: #ffffff;
+}
+
+.game-card-front img,
+.game-card-back img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+/* Badge nhận diện Lá Bài Tẩy (Hole Card) của người chơi - Ổn định, không nhấp nháy */
+.hole-card-badge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffd700;
+  color: #2e1005;
+  font-size: 8px;
+  font-weight: 900;
+  padding: 1px 4px;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+  z-index: 10;
+}
+
+/* ================= CÁC HIỆU ỨNG ANIMATION CARD ĐẸP MẮT & CHUYÊN NGHIỆP ================= */
+
+/* 1. Animation Chia Bài từ Nọc bay ra tay từng ghế (Dynamic Deck Trajectory) */
+.anim-deal-fly {
+  animation: dealFlyFromDeck 0.48s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes dealFlyFromDeck {
+  0% {
+    transform: translate(var(--fly-x, 0px), var(--fly-y, -120px)) scale(0.35) rotate(calc(var(--rot, 0deg) - 25deg));
+    opacity: 0;
+    filter: drop-shadow(0 20px 25px rgba(0, 0, 0, 0.9));
+  }
+  20% {
+    opacity: 1;
+  }
+  75% {
+    transform: translate(0px, 0px) scale(1.08) rotate(var(--rot, 0deg));
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.7));
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1) rotate(var(--rot, 0deg));
+    opacity: 1;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+  }
+}
+
+/* 2. Animation Bốc Bài (Hit Draw): Bay mượt mà từ Nọc bài */
+.anim-hit-pop {
+  animation: hitFlyFromDeck 0.44s cubic-bezier(0.175, 0.885, 0.32, 1.25) backwards;
+}
+
+@keyframes hitFlyFromDeck {
+  0% {
+    transform: translate(var(--fly-x, 0px), var(--fly-y, -80px)) scale(0.4) rotate(calc(var(--rot, 0deg) - 15deg));
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  80% {
+    transform: translate(0, 0) scale(1.12) rotate(var(--rot, 0deg));
+  }
+  100% {
+    transform: translate(0, 0) scale(1) rotate(var(--rot, 0deg));
+    opacity: 1;
+  }
+}
+
+/* 3. Hiệu ứng Vệt Sáng Lật Bài 3D (Card Specular Glare Shine) */
+.card-specular-glare {
+  position: absolute;
+  top: -60%;
+  left: -60%;
+  width: 220%;
+  height: 220%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, 0.75) 50%, rgba(255, 255, 255, 0) 65%);
+  pointer-events: none;
+  opacity: 0;
+  transform: rotate(32deg) translateY(-120%);
+  z-index: 15;
+}
+
+.game-card-item.anim-flip-shine .card-specular-glare {
+  animation: cardShineSweep 0.55s ease-out forwards;
+}
+
+@keyframes cardShineSweep {
+  0% { opacity: 0; transform: rotate(32deg) translateY(-120%); }
+  40% { opacity: 0.95; }
+  100% { opacity: 0; transform: rotate(32deg) translateY(120%); }
+}
+
+/* 4. Trạng thái Dằn Bài (Stand Lock): Golden Snap & Pulse */
+.cards-stood-locked .game-card-item {
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+  border: 1px solid #ffd700;
+  animation: standCardLockPulse 0.4s ease-out;
+}
+
+@keyframes standCardLockPulse {
+  0% { box-shadow: 0 0 5px rgba(255, 215, 0, 0.5); }
+  50% { box-shadow: 0 0 22px rgba(255, 215, 0, 1), 0 0 35px rgba(39, 174, 96, 0.8); }
+  100% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.7); }
+}
+
+.stand-locked-badge {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #27ae60;
+  border: 1px solid #ffd700;
+  color: #fff;
+  font-size: 8px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 8px;
+  white-space: nowrap;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+  z-index: 40;
+  animation: standBadgeDrop 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.35) forwards;
+}
+
+@keyframes standBadgeDrop {
+  0% { transform: translate(-50%, -30px) scale(0.4); opacity: 0; }
+  70% { transform: translate(-50%, 2px) scale(1.15); opacity: 1; }
+  100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+}
+
+/* 5. Animation Hoán Đổi Bài Tẩy (Swap Slide) */
+.anim-swap-slide {
+  animation: swapSlideAnim 0.35s ease-in-out;
+}
+
+@keyframes swapSlideAnim {
+  0% { transform: scale(1); }
+  50% { transform: translateY(-10px) scale(1.08); filter: drop-shadow(0 0 10px #ffd700); }
+  100% { transform: scale(1); }
+}
+
+/* 6. Trạng thái Úp Bỏ (Fold): Trượt vào giữa và mờ dần */
+.cards-folded-dim .game-card-item {
+  animation: foldSlideDismiss 0.5s cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
+}
+
+@keyframes foldSlideDismiss {
+  0% { transform: scale(1) rotate(var(--rot, 0deg)); opacity: 1; filter: none; }
+  100% { transform: translateY(-24px) scale(0.85) rotate(calc(var(--rot, 0deg) + 12deg)); opacity: 0.35; filter: grayscale(90%); }
+}
+
+/* 7. Lớp hiệu ứng Hạt & Xu Bay (FX Layer) */
+.table-fx-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 55;
+  overflow: hidden;
+}
+
+.flying-chip {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffe082 0%, #ffb300 60%, #e65100 100%);
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8), 0 0 12px rgba(255, 215, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #fff;
+  font-weight: 900;
+  pointer-events: none;
+  z-index: 56;
+  transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.45s ease-out;
+}
+
+/* Hiệu ứng Nổ Hũ & Rung Hũ Vàng khi có cược/thưởng */
+.pot-pulse-hit {
+  animation: potPulseBounce 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+@keyframes potPulseBounce {
+  0% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.18); box-shadow: 0 0 25px #ffd700, 0 0 40px rgba(255, 152, 0, 0.85); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+
+/* 8. Banner chúc mừng Thế Bài Khủng (Xì Dách, Xì Bàng, Ngũ Linh) */
+.special-hand-banner {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 80;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: bannerPopIn 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.35);
+}
+
+@keyframes bannerPopIn {
+  0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+  70% { transform: translate(-50%, -50%) scale(1.12); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+.sunburst-rays {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 215, 0, 0.35) 0deg 15deg, transparent 15deg 30deg);
+  animation: raySpin 12s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes raySpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.special-hand-content {
+  position: relative;
+  background: radial-gradient(circle, rgba(40, 10, 5, 0.95) 0%, rgba(15, 5, 2, 0.98) 100%);
+  border: 2.5px solid #ffd700;
+  box-shadow: 0 0 35px rgba(255, 215, 0, 0.9), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+  padding: 14px 32px;
+  border-radius: 24px;
+  text-align: center;
+}
+
+.special-hand-badge {
+  font-size: 22px;
+  font-weight: 900;
+  color: #ffd700;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 0 16px #ff9800;
+  letter-spacing: 1px;
+}
+
+.special-hand-desc {
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-top: 4px;
+  text-shadow: 0 1px 4px #000;
+}
+
+.confetti-particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  pointer-events: none;
+  animation: confettiFall 1.2s ease-out forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--fall-x, 0px), var(--fall-y, 180px)) scale(0.3) rotate(var(--fall-rot, 360deg)); opacity: 0; }
+}
+
+/* ================= CỤM NÚT THAO TÁC CƯỢC & RÚT/DẰN BÀI ================= */
+.table-action-controls-area {
+  position: absolute;
+  bottom: 12px;
+  right: 76px;
+  z-index: 60;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+/* Bảng chọn cược (1x, 2x, 5x) */
+.bet-multiplier-panel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(18, 9, 3, 0.9);
+  border: 2px solid #d4af37;
+  padding: 6px 16px;
+  border-radius: 24px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+}
+
+.bet-panel-label {
+  font-size: 13px;
+  font-weight: 900;
+  color: #ffd700;
+}
+
+.btn-bet-radio-pill {
+  background: #2a1408;
+  border: 1.5px solid #8c4c20;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn-bet-radio-pill.active {
+  background: #ff9800;
+  border-color: #ffd700;
+  color: #000;
+  font-weight: 900;
+  box-shadow: 0 0 10px rgba(255, 152, 0, 0.8);
+}
+
+/* Khung Action Dock bo tròn viền vàng chuẩn Casino */
+.player-turn-actions-panel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(18, 10, 5, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(212, 175, 55, 0.75);
+  padding: 5px 10px;
+  border-radius: 26px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8), 0 0 14px rgba(255, 215, 0, 0.2);
+  animation: hudPanelSlideUp 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+@keyframes hudPanelSlideUp {
+  0% { transform: translateY(15px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Nút đổi chiều bài tẩy trong 2s đầu (GDD v2.0) */
+.btn-swap-card-pill {
+  background: linear-gradient(180deg, #ffd54f 0%, #ff8f00 100%);
+  border: 2px solid #ffffff;
+  color: #3e2723;
+  font-size: 13px;
+  font-weight: 900;
+  padding: 6px 18px;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.btn-swap-card-pill:hover {
+  transform: scale(1.08);
+}
+
+.btn-game-action {
+  min-width: 96px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.45);
+  transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.4, 1), box-shadow 0.15s, filter 0.15s;
+}
+
+.btn-game-action:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.04);
+  filter: brightness(1.12);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.75), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+}
+
+.btn-game-action:active:not(:disabled) {
+  transform: translateY(1px) scale(0.97);
+}
+
+.btn-game-action:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(60%);
+  transform: none;
+  box-shadow: none;
+}
+
+/* Các màu nút chuẩn Casino */
+.btn-game-hit-blue {
+  background: linear-gradient(180deg, #29b6f6 0%, #0288d1 100%);
+  border-color: #b3e5fc;
+}
+
+.btn-game-stand-orange {
+  background: linear-gradient(180deg, #ffa726 0%, #ef6c00 100%);
+  border-color: #ffe0b2;
+}
+
+.btn-game-fold-red {
+  background: linear-gradient(180deg, #e53935 0%, #b71c1c 100%);
+  border-color: #ffcdd2;
+}
+
+.btn-game-call-green {
+  background: linear-gradient(180deg, #43a047 0%, #1b5e20 100%);
+  border-color: #c8e6c9;
+}
+
+.btn-game-raise-gold {
+  background: linear-gradient(180deg, #ffca28 0%, #f57f17 100%);
+  color: #2b1704;
+  border-color: #fffde7;
+}
+
+.btn-game-raise-orange {
+  background: linear-gradient(180deg, #ff9800 0%, #e65100 100%);
+  color: #ffffff;
+  border-color: #ffe0b2;
+}
+
+.btn-game-allin-purple {
+  background: linear-gradient(180deg, #ab47bc 0%, #6a1b9a 100%);
+  border-color: #ffd700;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   GDD v3.0: ROUND TRACKER, SEAT ACTION TAGS & AD REWARD BANNER
+   ========================================================================== */
+.deck-counter-badge {
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid #ffd700;
+  color: #ffd700;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+}
+
+.round-tracker-bar {
+  position: absolute;
+  top: 146px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: rgba(10, 10, 10, 0.88);
+  border: 1.5px solid #d4af37;
+  padding: 3px 10px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+  z-index: 30;
+  white-space: nowrap;
+}
+
+.tracker-step {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #888888;
+  padding: 2px 6px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.tracker-step .step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  background: #333333;
+  color: #cccccc;
+  border-radius: 50%;
+  font-size: 9px;
+}
+
+.tracker-step.active {
+  background: linear-gradient(180deg, #ff9800 0%, #e65100 100%);
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 152, 0, 0.8);
+}
+
+.tracker-step.active .step-num {
+  background: #ffffff;
+  color: #e65100;
+  font-weight: 900;
+}
+
+.tracker-step.completed {
+  color: #4caf50;
+}
+
+.tracker-step.completed .step-num {
+  background: #4caf50;
+  color: #ffffff;
+}
+
+.tracker-arrow {
+  color: #666666;
+  font-size: 8px;
+}
+
+/* Speech bubble hiển thị hành động của người chơi nổi phía trên Avatar */
+.seat-action-tag {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(10, 5, 2, 0.95);
+  border: 1.5px solid #00e5ff;
+  color: #00e5ff;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.6), 0 2px 6px rgba(0,0,0,0.8);
+  z-index: 40;
+  animation: popActionBubble 0.25s ease-out;
+  pointer-events: none;
+}
+
+.seat-pos-0 .seat-action-tag {
+  top: -24px;
+}
+
+.seat-pos-3 .seat-action-tag {
+  top: 6px;
+  bottom: auto;
+  left: auto;
+  right: -95px;
+  transform: none;
+}
+
+@keyframes popActionBubble {
+  0% { transform: translateX(-50%) scale(0.6); opacity: 0; }
+  100% { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+.seat-invested-badge {
+  display: none !important; /* Gộp gọn vào seat-bet-val-tag tránh đè text */
+}
+
+/* Nút xem quảng cáo hồi phục xu khi Fold sớm (GDD v3.0) */
+.btn-wait-reward-ad-floating {
+  position: absolute;
+  bottom: 23px;
+  right: 80px;
+  background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 50%, #43a047 100%);
+  border: 1.5px solid #ffd700;
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6), 0 0 10px rgba(76, 175, 80, 0.4);
+  z-index: 45;
+  transition: transform 0.2s, filter 0.2s;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .btn-wait-reward-ad-floating {
+    right: 70px;
+    bottom: 18px;
+    padding: 6px 10px;
+    font-size: 11px;
+    gap: 6px;
+  }
+}
+
+.btn-wait-reward-ad-floating:hover {
+  transform: scale(1.05);
+  filter: brightness(1.15);
+}
+
+.ad-floating-icon {
+  font-size: 18px;
+}
+
+.ad-floating-text {
+  font-size: 11px;
+  font-weight: 700;
+  text-shadow: 0 1px 2px #000;
+}
+
+.ad-floating-text strong {
+  color: #ffd700;
+}
+
+/* Banner nhận thưởng / bảo hiểm cuối ván (Showdown - GDD v3.0) */
+.showdown-ad-banner-overlay {
+  position: absolute;
+  top: 180px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  animation: popInAnim 0.3s ease-out;
+}
+
+.ad-banner-content {
+  background: linear-gradient(180deg, #2d1804 0%, #150a01 100%);
+  border: 2px solid #ffd700;
+  border-radius: 16px;
+  padding: 12px 24px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.ad-banner-badge {
+  background: #ff9800;
+  color: #000;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 2px 10px;
+  border-radius: 10px;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.ad-banner-text {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  text-shadow: 0 1px 3px #000;
+}
+
+.ad-banner-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn-ad-claim-gold {
+  background: linear-gradient(180deg, #ffd54f 0%, #ff8f00 100%);
+  border: 1.5px solid #fff;
+  color: #3e2723;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 6px 16px;
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+.btn-ad-skip-grey {
+  background: #424242;
+  border: 1px solid #757575;
+  color: #bdbdbd;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.btn-game-action:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.8);
+}
+
+/* ==========================================================================
+   7 MODALS GIAO DIỆN CHUẨN MẪU (THEO ẢNH 2 ĐẾN 10)
+   ========================================================================== */
+.modal-backdrop-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(3px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   HỆ THỐNG MODAL GIAO DIỆN CHUẨN GAMEVH (ẢNH 2 ĐẾN 8)
+   ========================================================================== */
+.modal-backdrop-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-card-gamevh {
+  position: relative;
+  background: linear-gradient(135deg, #fdf6ea 0%, #faeed7 60%, #f4e2c1 100%);
+  border: 3.5px solid #a48256;
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), inset 0 2px 4px rgba(255, 255, 255, 0.9), inset 0 -3px 6px rgba(138, 97, 53, 0.25);
+  padding: 22px 26px;
+  color: #3e2723;
+  width: 90vw;
+  max-width: 540px;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Thẻ tab đứng dọc viền phải đặc trưng GameVH (Ảnh 2 - 8) */
+.modal-tab-vertical {
+  position: absolute;
+  right: -36px;
+  top: 26px;
+  width: 34px;
+  background: linear-gradient(90deg, #d4a76a 0%, #b88648 100%);
+  border: 2px solid #ffffff;
+  border-left: none;
+  border-radius: 0 14px 14px 0;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 13px;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+  letter-spacing: 2px;
+  padding: 14px 4px;
+  box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Nút X đỏ tròn ở góc dưới bên phải chuẩn GameVH */
+.modal-close-red-x {
+  position: absolute;
+  right: 14px;
+  bottom: -18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff6b6b 0%, #e74c3c 60%, #c0392b 100%);
+  border: 3px solid #ffffff;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+  transition: transform 0.15s ease;
+}
+
+.modal-close-red-x:hover {
+  transform: scale(1.15) rotate(90deg);
+}
+
+/* Bố cục 2 cột đặc trưng: Cột nút bên trái, Nội dung bên phải */
+.modal-body-layout-cols {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  width: 100%;
+  flex: 1;
+}
+
+.modal-left-pills {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  width: 130px;
+  flex-shrink: 0;
+}
+
+.modal-right-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Nút bấm con nhộng 3D bóng bẩy GameVH (Capsule Pills) */
+.btn-pill-action {
+  width: 100%;
+  height: 44px;
+  border-radius: 22px;
+  border: 2.5px solid #ffffff;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 900;
+  text-align: center;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 2px 2px rgba(255, 255, 255, 0.6);
+  transition: transform 0.15s ease, filter 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+}
+
+.btn-pill-action:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.08);
+}
+
+.btn-pill-action.btn-pill-tall {
+  height: 64px;
+  font-size: 16px;
+}
+
+.btn-pill-green  { background: linear-gradient(180deg, #4cd964 0%, #34c759 50%, #28a745 100%); }
+.btn-pill-blue   { background: linear-gradient(180deg, #3db5f8 0%, #1e98e8 50%, #1279c6 100%); }
+.btn-pill-orange { background: linear-gradient(180deg, #ffb03a 0%, #f78c1e 50%, #d86908 100%); }
+.btn-pill-red    { background: linear-gradient(180deg, #ff5e62 0%, #e8373b 50%, #c41c20 100%); }
+.btn-pill-purple { background: linear-gradient(180deg, #ba68c8 0%, #9c27b0 50%, #7b1fa2 100%); }
+
+/* 1. Modal Bàn Thần Bài (Ảnh 2) */
+.preview-room-details-main {
+  align-items: center;
+  gap: 16px;
+}
+
+.gamevh-player-preview-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #ffffff;
+  padding: 12px 20px;
+  border-radius: 16px;
+  border: 2px solid #e0d0b8;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  width: 180px;
+}
+
+.preview-avatar-wrap {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  border-radius: 12px;
+  border: 2px solid #ffd700;
+  overflow: hidden;
+  background: #34495e;
+}
+
+.preview-avatar-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.preview-crown {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  font-size: 16px;
+  z-index: 2;
+}
+
+.preview-level-badge {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffd700;
+  font-size: 10px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.preview-meta-info {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.preview-player-title {
+  font-size: 14px;
+  font-weight: 900;
+  color: #3e2723;
+}
+
+.preview-badges-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.preview-coin-badge {
+  font-size: 12px;
+  font-weight: 800;
+  color: #e65100;
+}
+
+.preview-sword-badge {
+  font-size: 12px;
+  font-weight: 800;
+  color: #795548;
+}
+
+.preview-bet-pill-center {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ecdcc1;
+  padding: 8px 24px;
+  border-radius: 20px;
+  border: 1.5px solid #cbb69b;
+}
+
+.preview-bet-val {
+  font-size: 16px;
+  font-weight: 900;
+  color: #e65100;
+}
+
+/* 2. Modal Tạo Bàn (Ảnh 3) */
+.card-back-selector-row {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 14px;
+  background: #ecdcc1;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1.5px solid #d7ccc8;
+}
+
+.card-back-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.card-back-opt img {
+  width: 44px;
+  height: 60px;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease;
+}
+
+.card-back-opt input[type="radio"] {
+  display: none;
+}
+
+.card-back-opt .radio-custom-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #8d6e63;
+  background: #ffffff;
+}
+
+.card-back-opt input[type="radio"]:checked + .radio-custom-dot {
+  background: #2ecc71;
+  border-color: #27ae60;
+  box-shadow: inset 0 0 0 3px #ffffff;
+}
+
+.create-bet-3cols-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.bet-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bet-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f1e4cf;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid #d7ccc8;
+  cursor: pointer;
+}
+
+.bet-opt input[type="radio"] {
+  display: none;
+}
+
+.bet-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #8d6e63;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.bet-opt input[type="radio"]:checked ~ .bet-dot {
+  background: #2ecc71;
+  border-color: #27ae60;
+  box-shadow: inset 0 0 0 2.5px #ffffff;
+}
+
+.bet-txt {
+  font-size: 13px;
+  font-weight: 800;
+  color: #4e342e;
+}
+
+/* 3. Modal Cập Nhật Thông Tin (Ảnh 4) */
+.gamevh-form-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 12px;
+}
+
+.form-row-label {
+  width: 110px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #5d4037;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.gamevh-input-brown {
+  flex: 1;
+  height: 36px;
+  border-radius: 10px;
+  background: #e6d3ba;
+  border: 1.5px solid #bcaaa4;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #3e2723;
+  outline: none;
+}
+
+.gamevh-input-brown:focus {
+  border-color: #e65100;
+  background: #ffffff;
+}
+
+.gamevh-select-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: #e6d3ba;
+  border: 1.5px solid #bcaaa4;
+  border-radius: 10px;
+  height: 36px;
+  padding: 0 8px;
+  position: relative;
+}
+
+.gamevh-select {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  font-weight: 800;
+  color: #3e2723;
+  appearance: none;
+  cursor: pointer;
+  padding-right: 20px;
+}
+
+.select-arrow-blue {
+  color: #1976d2;
+  font-size: 10px;
+  position: absolute;
+  right: 10px;
+  pointer-events: none;
+}
+
+/* 4. Modal Profile & Stats (Ảnh 5) */
+.profile-summary-header-box {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  background: #ecdcc1;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1.5px solid #d7ccc8;
+  margin-bottom: 10px;
+}
+
+.profile-avatar-frame-wrap {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  border: 2px solid #ffd700;
+  overflow: hidden;
+  background: #34495e;
+  flex-shrink: 0;
+}
+
+.profile-avatar-frame-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-national-flag {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  font-size: 12px;
+}
+
+.profile-status-bubble {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  color: #ffffff;
+  font-size: 8px;
+  padding: 2px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profile-title-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.profile-rank-crown {
+  font-size: 13px;
+  font-weight: 900;
+  color: #e65100;
+}
+
+.profile-id-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #3e2723;
+}
+
+.profile-currency-row {
+  font-size: 12px;
+  font-weight: 800;
+  color: #4e342e;
+}
+
+.profile-exp-bar-section {
+  margin-bottom: 10px;
+}
+
+.exp-bar-wrapper {
+  position: relative;
+  height: 20px;
+  background: #e0d0b8;
+  border-radius: 10px;
+  border: 1.5px solid #bcaaa4;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.exp-bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #ffb300, #ff8f00);
+  border-radius: 8px;
+}
+
+.exp-value-num {
+  position: relative;
+  z-index: 2;
+  font-size: 11px;
+  font-weight: 900;
+  color: #3e2723;
+  margin-left: 12px;
+}
+
+.exp-trophy-badge {
+  position: absolute;
+  right: 8px;
+  z-index: 2;
+  font-size: 10px;
+  font-weight: 800;
+  color: #d84315;
+}
+
+.profile-stats-3cols-table {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.stat-cell {
+  background: #ecdcc1;
+  border: 1.5px solid #d7ccc8;
+  border-radius: 12px;
+  padding: 8px;
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.stat-title {
+  font-size: 11px;
+  font-weight: 800;
+  color: #6d4c41;
+  margin-top: 2px;
+}
+
+/* 5. Modal Thêm Xu (Ảnh 6) */
+.gamevh-shop-packages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gamevh-shop-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ecdcc1;
+  border: 2px solid #cbb69b;
+  border-radius: 16px;
+  padding: 10px 16px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.gamevh-shop-card.highlight {
+  border-color: #ff9800;
+  background: #fff8e1;
+}
+
+.gold-coins-illustration-3d {
+  width: 60px;
+  height: 60px;
+}
+
+.shop-pack-info {
+  flex: 1;
+  margin-left: 14px;
+}
+
+.pack-coins-amount {
+  font-size: 16px;
+  font-weight: 900;
+  color: #3e2723;
+}
+
+.pack-price-vnd {
+  font-size: 14px;
+  font-weight: 800;
+  color: #e65100;
+  margin-top: 2px;
+}
+
+.btn-buy-pack-pill {
+  background: linear-gradient(180deg, #4cd964 0%, #28a745 100%);
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+  padding: 8px 18px;
+  border-radius: 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+/* 6. Modal Bạn Bè (Ảnh 7) */
+.friends-modal-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.friends-top-tabs-bar {
+  display: flex;
+  gap: 6px;
+}
+
+.friend-tab-btn {
+  flex: 1;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid #bcaaa4;
+  background: #3e2723;
+  color: #d7ccc8;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.friend-tab-btn.active {
+  background: #43a047;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.friends-search-row {
+  display: flex;
+  gap: 8px;
+}
+
+.friends-search-input {
+  flex: 1;
+  height: 34px;
+  border-radius: 10px;
+  background: #e6d3ba;
+  border: 1.5px solid #bcaaa4;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #3e2723;
+  outline: none;
+}
+
+.btn-search-icon-blue {
+  width: 36px;
+  height: 34px;
+  border-radius: 10px;
+  background: #1976d2;
+  border: 1.5px solid #ffffff;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.friends-grid-3x3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.friend-cell-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #ecdcc1;
+  border: 1.5px solid #d7ccc8;
+  border-radius: 12px;
+  padding: 8px;
+  gap: 4px;
+}
+
+.friend-cell-item img {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+}
+
+.friend-name-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: #3e2723;
+}
+
+.btn-call-friend-pill {
+  background: #1976d2;
+  border: 1.5px solid #ffffff;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.friends-footer-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* 7. Modal Menu (Ảnh 8) */
+.gamevh-menu-vertical-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.menu-pill-btn {
+  width: 100%;
+  height: 48px;
+  border-radius: 24px;
+  border: 2.5px solid #ffffff;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease;
+}
+
+.menu-pill-btn:hover {
+  transform: scale(1.02);
+}
+
+.pill-color-red    { background: linear-gradient(180deg, #ff5252 0%, #d32f2f 100%); }
+.pill-color-green  { background: linear-gradient(180deg, #66bb6a 0%, #388e3c 100%); }
+.pill-color-blue   { background: linear-gradient(180deg, #42a5f5 0%, #1976d2 100%); }
+.pill-color-orange { background: linear-gradient(180deg, #ffa726 0%, #f57c00 100%); }
+.pill-color-purple { background: linear-gradient(180deg, #ab47bc 0%, #7b1fa2 100%); }
+
+/* 8. Vòng Quay May Mắn (Lucky Wheel) */
+.lucky-wheel-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.wheel-canvas-wrap {
+  position: relative;
+  width: 280px;
+  height: 280px;
+}
+
+.wheel-pointer-center {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 24px;
+  color: #e74c3c;
+  z-index: 5;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+
+.btn-spin-big {
+  width: 220px;
+  height: 48px;
+  font-size: 16px;
+}
+
+.wheel-result-label {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 900;
+  color: #e65100;
+  text-align: center;
+}
+
+/* 9. Lịch Sử Ván Đấu */
+.history-table-header {
+  display: grid;
+  grid-template-columns: 1fr 2fr 2fr 1fr;
+  font-size: 12px;
+  font-weight: 900;
+  color: #6d4c41;
+  border-bottom: 2px dashed #bcaaa4;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.history-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.history-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr 2fr 1fr;
+  font-size: 12px;
+  font-weight: 800;
+  background: #ecdcc1;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+/* 10. Chọn Phòng Lịch Sử */
+.ancient-rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.room-card-ancient {
+  background: #f0e2ca;
+  border: 2px solid #bcaaa4;
+  border-radius: 14px;
+  padding: 12px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.room-card-ancient:hover {
+  transform: translateY(-4px);
+  border-color: #e65100;
+  background: #fff8e1;
+}
+
+.room-ancient-icon {
+  font-size: 30px;
+  margin-bottom: 4px;
+}
+
+.room-ancient-name {
+  font-size: 13px;
+  font-weight: 900;
+  color: #3e2723;
+}
+
+.room-ancient-info {
+  font-size: 11px;
+  color: #795548;
+  margin-top: 2px;
+}
+
+/* 11. Luật Chơi Xì Dách Tố */
+.rules-scrollable-content {
+  max-height: 280px;
+  overflow-y: auto;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #4e342e;
+}
+
+.rules-scrollable-content p {
+  margin-bottom: 8px;
+}
+
+.rules-scrollable-content ul {
+  padding-left: 20px;
+  margin-bottom: 12px;
+}
+
+/* ==========================================================================
+   12. TÍNH NĂNG NẶN BÀI 3D & LỰA CHỌN LÁ NGỬA (30S ĐẦU VÁN)
+   ========================================================================== */
+.ante-peek-hint-bar {
+  position: relative;
+  background: rgba(15, 8, 3, 0.92);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1.5px solid #00e5ff;
+  border-radius: 14px;
+  padding: 4px 14px;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: right;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7), 0 0 10px rgba(0, 229, 255, 0.35);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: pulseHint 2s infinite;
+}
+
+@keyframes pulseHint {
+  0%, 100% { border-color: #d4af37; box-shadow: 0 4px 10px rgba(0,0,0,0.6); }
+  50% { border-color: #00e5ff; box-shadow: 0 0 14px rgba(0, 229, 255, 0.7); }
+}
+
+.btn-game-peek-purple {
+  background: linear-gradient(180deg, #ab47bc 0%, #8e24aa 50%, #6a1b9a 100%);
+  border-color: #ea80fc;
+}
+
+/* Badges hiển thị trên lá bài của người chơi (Ghế 3) - Nổi phía trên, tuyệt đối KHÔNG che góc số */
+.card-faceup-badge {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #00e5ff, #0097a7);
+  color: #002528;
+  font-size: 8.5px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(0, 229, 255, 0.8), 0 0 10px rgba(0, 229, 255, 0.5);
+  white-space: nowrap;
+  z-index: 25;
+  border: 1px solid #ffffff;
+  letter-spacing: 0.3px;
+  pointer-events: none;
+}
+
+.card-hole-badge {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #ffd700, #ff8f00);
+  color: #3e2723;
+  font-size: 8.5px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(255, 215, 0, 0.8), 0 0 10px rgba(255, 215, 0, 0.5);
+  white-space: nowrap;
+  z-index: 25;
+  border: 1px solid #ffffff;
+  letter-spacing: 0.3px;
+  pointer-events: none;
+}
+
+.card-flip-prompt-badge {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #ff4081, #c2185b);
+  color: #ffffff;
+  font-size: 8px;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(255, 64, 129, 0.8);
+  white-space: nowrap;
+  z-index: 25;
+  border: 1px solid #ffffff;
+  pointer-events: none;
+  animation: badgePulse 1.2s infinite alternate;
+}
+
+/* Viền phát sáng rực rỡ phân biệt Lá Ngửa và Bài Tẩy */
+.game-card-item.is-selected-faceup .game-card-inner {
+  border: 2px solid #00e5ff;
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.9);
+  border-radius: 8px;
+}
+
+.game-card-item.is-selected-hole .game-card-inner {
+  border: 2px solid #ffd700;
+  box-shadow: 0 0 16px rgba(255, 215, 0, 0.9);
+  border-radius: 8px;
+}
+  transform: translateX(-50%);
+  background: rgba(230, 81, 0, 0.95);
+  color: #ffffff;
+  font-size: 7.5px;
+  font-weight: 900;
+  padding: 1px 4px;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+  white-space: nowrap;
+  z-index: 20;
+  border: 0.8px solid #ffffff;
+  letter-spacing: 0.2px;
+  pointer-events: none;
+}
+
+.game-card-item.is-selected-faceup {
+  outline: 2.5px solid #00e5ff;
+  box-shadow: 0 0 14px #00e5ff !important;
+  transform: translateY(-4px) rotate(var(--rot, 0deg)) !important;
+}
+
+.game-card-item.is-selected-hole {
+  outline: 2px solid #ffd700;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.6) !important;
+}
+
+/* Modal Khung Nặn Bài 3D Chuyên Nghiệp */
+.peeking-stage-container {
+  position: relative;
+  background: radial-gradient(circle at 50% 50%, #17733f 0%, #0d4e29 70%, #062b16 100%);
+  border: 4px solid #b88648;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.95), inset 0 2px 8px rgba(255, 255, 255, 0.4);
+  padding: 24px 28px;
+  color: #ffffff;
+  width: 92vw;
+  max-width: 580px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.peeking-stage-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.peeking-title {
+  font-size: 18px;
+  font-weight: 900;
+  color: #ffd700;
+  text-shadow: 0 2px 4px #000;
+  letter-spacing: 0.5px;
+}
+
+.peeking-subtitle {
+  font-size: 12px;
+  font-weight: 700;
+  color: #e0f2f1;
+  margin-top: 3px;
+}
+
+.peeking-timer-badge {
+  display: inline-block;
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid #ffd700;
+  color: #ffd700;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 3px 12px;
+  border-radius: 12px;
+  margin-top: 6px;
+}
+
+.peeking-cards-arena {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 18px;
+  width: 100%;
+}
+
+.peeking-card-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.peeking-card-status-badge {
+  font-size: 11px;
+  font-weight: 900;
+  background: #37474f;
+  color: #cfd8dc;
+  padding: 3px 10px;
+  border-radius: 10px;
+  border: 1px solid #78909c;
+}
+
+.peeking-card-status-badge.active-faceup {
+  background: #00838f;
+  color: #ffffff;
+  border-color: #00e5ff;
+  box-shadow: 0 0 10px #00e5ff;
+}
+
+.interactive-peek-card {
+  position: relative;
+  width: 135px;
+  height: 195px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  background: #ffffff;
+}
+
+.interactive-peek-card:active {
+  cursor: grabbing;
+}
+
+.peek-card-under {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.peek-card-under img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: fill;
+}
+
+.peek-card-top-cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  transition: transform 0.15s ease-out;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+}
+
+.peek-card-top-cover img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: fill;
+}
+
+.peek-drag-hint {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.75);
+  color: #ffd700;
+  font-size: 9px;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.peek-actions-under {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+}
+
+.btn-peek-flip-pill {
+  background: linear-gradient(180deg, #42a5f5 0%, #1976d2 100%);
+  border: 1.5px solid #ffffff;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 6px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.btn-peek-flip-pill:hover {
+  transform: scale(1.04);
+}
+
+.btn-select-faceup-pill {
+  background: #37474f;
+  border: 1.5px solid #90a4ae;
+  color: #cfd8dc;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 6px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-select-faceup-pill:hover {
+  transform: scale(1.04);
+}
+
+.btn-select-faceup-pill.active-selected {
+  background: linear-gradient(180deg, #00b4db 0%, #00838f 100%);
+  border-color: #00e5ff;
+  color: #ffffff;
+  box-shadow: 0 0 10px #00e5ff;
+}
+
+.peeking-stage-footer {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.btn-finish-peek {
+  width: 260px;
+  height: 46px;
+  font-size: 15px;
+}
+
+/* ================= BẢNG THẢ BIỂU CẢM & CHAT VUI NHỘN (INSTANT GAMES CASUAL VIBE) ================= */
+.table-emoji-panel {
+  position: absolute;
+  bottom: 84px;
+  right: 18px;
+  width: 250px;
+  background: rgba(20, 10, 5, 0.96);
+  border: 2px solid #ffd700;
+  border-radius: 18px;
+  padding: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 215, 0, 0.4);
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: auto;
+  animation: panelSlideUp 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.25);
+}
+
+.table-emoji-panel.hidden {
+  display: none !important;
+}
+
+@keyframes panelSlideUp {
+  from { transform: translateY(16px) scale(0.92); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.emoji-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+  padding-bottom: 6px;
+}
+
+.emoji-panel-title {
+  font-size: 11px;
+  font-weight: 900;
+  color: #ffd700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.emoji-panel-close-btn {
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.emoji-grid-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.btn-emoji-quick {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  font-size: 22px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-emoji-quick:hover {
+  background: rgba(255, 215, 0, 0.25);
+  transform: scale(1.18);
+  border-color: #ffd700;
+}
+
+.btn-emoji-quick:active {
+  transform: scale(0.95);
+}
+
+.quick-chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.btn-quick-chat-item {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 7px 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-quick-chat-item:hover {
+  background: rgba(255, 215, 0, 0.2);
+  border-color: #ffd700;
+  transform: translateX(4px);
+}
+
+/* Bong bóng biểu cảm lơ lửng trên avatar ghế chơi (Floating Reaction) */
+.floating-avatar-reaction {
+  position: absolute;
+  top: -46px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffff;
+  color: #1a1a1a;
+  padding: 4px 10px;
+  border-radius: 16px;
+  font-size: 22px;
+  font-weight: 900;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 0 10px rgba(255, 215, 0, 0.6);
+  border: 2px solid #ffd700;
+  pointer-events: none;
+  z-index: 65;
+  white-space: nowrap;
+  animation: reactionFloat 2s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+
+.floating-avatar-reaction.text-type {
+  font-size: 12px;
+  background: linear-gradient(135deg, #fff9c4, #fff);
+  color: #3e2723;
+  padding: 5px 12px;
+}
+
+@keyframes reactionFloat {
+  0% { transform: translateX(-50%) translateY(12px) scale(0.4); opacity: 0; }
+  20% { transform: translateX(-50%) translateY(0) scale(1.15); opacity: 1; }
+  35% { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
+  80% { transform: translateX(-50%) translateY(-24px) scale(1); opacity: 1; }
+  100% { transform: translateX(-50%) translateY(-42px) scale(0.85); opacity: 0; }
+}
