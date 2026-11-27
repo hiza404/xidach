@@ -3,20 +3,32 @@
         "id": "room_chilang",
         "name": "Quán Trà Đá",
         "ante": 25,
-        "pot": 600,
+        "pot": 150,
         "jackpot": 0,
-        "state": "ROUND_5_HIT_BET",
-        "roundNumber": 5,
-        "roundName": "Vòng Rút & Tố (Lá 5 - Chốt Hạ)",
-        "currentTurnSeat": 1,
-        "turnDeadline": 1795773135,
-        "botActionTime": 1795773122,
+        "state": "ANTE_DEAL",
+        "roundNumber": 1,
+        "roundName": "Góp Sàn & Nặn Bài (30s)",
+        "currentTurnSeat": -1,
+        "turnDeadline": 1795773178,
+        "botActionTime": 0,
         "currentHighestBet": 25,
         "deck": [
             {
-                "id": "K_diamond",
-                "rank": 13,
-                "name": "K",
+                "id": "7_club",
+                "rank": 7,
+                "name": "7",
+                "suit": "club"
+            },
+            {
+                "id": "7_heart",
+                "rank": 7,
+                "name": "7",
+                "suit": "heart"
+            },
+            {
+                "id": "4_diamond",
+                "rank": 4,
+                "name": "4",
                 "suit": "diamond"
             },
             {
@@ -26,99 +38,21 @@
                 "suit": "heart"
             },
             {
-                "id": "A_diamond",
-                "rank": 1,
-                "name": "A",
-                "suit": "diamond"
-            },
-            {
-                "id": "9_heart",
+                "id": "9_club",
                 "rank": 9,
                 "name": "9",
-                "suit": "heart"
-            },
-            {
-                "id": "3_heart",
-                "rank": 3,
-                "name": "3",
-                "suit": "heart"
-            },
-            {
-                "id": "7_diamond",
-                "rank": 7,
-                "name": "7",
-                "suit": "diamond"
-            },
-            {
-                "id": "6_club",
-                "rank": 6,
-                "name": "6",
                 "suit": "club"
+            },
+            {
+                "id": "Q_spade",
+                "rank": 12,
+                "name": "Q",
+                "suit": "spade"
             },
             {
                 "id": "J_club",
                 "rank": 11,
                 "name": "J",
-                "suit": "club"
-            },
-            {
-                "id": "6_diamond",
-                "rank": 6,
-                "name": "6",
-                "suit": "diamond"
-            },
-            {
-                "id": "10_heart",
-                "rank": 10,
-                "name": "10",
-                "suit": "heart"
-            },
-            {
-                "id": "2_heart",
-                "rank": 2,
-                "name": "2",
-                "suit": "heart"
-            },
-            {
-                "id": "4_heart",
-                "rank": 4,
-                "name": "4",
-                "suit": "heart"
-            },
-            {
-                "id": "7_heart",
-                "rank": 7,
-                "name": "7",
-                "suit": "heart"
-            },
-            {
-                "id": "3_spade",
-                "rank": 3,
-                "name": "3",
-                "suit": "spade"
-            },
-            {
-                "id": "6_spade",
-                "rank": 6,
-                "name": "6",
-                "suit": "spade"
-            },
-            {
-                "id": "8_heart",
-                "rank": 8,
-                "name": "8",
-                "suit": "heart"
-            },
-            {
-                "id": "9_diamond",
-                "rank": 9,
-                "name": "9",
-                "suit": "diamond"
-            },
-            {
-                "id": "5_club",
-                "rank": 5,
-                "name": "5",
                 "suit": "club"
             },
             {
@@ -128,16 +62,106 @@
                 "suit": "spade"
             },
             {
-                "id": "8_diamond",
-                "rank": 8,
-                "name": "8",
+                "id": "Q_club",
+                "rank": 12,
+                "name": "Q",
+                "suit": "club"
+            },
+            {
+                "id": "5_spade",
+                "rank": 5,
+                "name": "5",
+                "suit": "spade"
+            },
+            {
+                "id": "7_spade",
+                "rank": 7,
+                "name": "7",
+                "suit": "spade"
+            },
+            {
+                "id": "2_diamond",
+                "rank": 2,
+                "name": "2",
                 "suit": "diamond"
             },
             {
-                "id": "J_diamond",
-                "rank": 11,
-                "name": "J",
+                "id": "8_club",
+                "rank": 8,
+                "name": "8",
+                "suit": "club"
+            },
+            {
+                "id": "5_heart",
+                "rank": 5,
+                "name": "5",
+                "suit": "heart"
+            },
+            {
+                "id": "10_heart",
+                "rank": 10,
+                "name": "10",
+                "suit": "heart"
+            },
+            {
+                "id": "8_spade",
+                "rank": 8,
+                "name": "8",
+                "suit": "spade"
+            },
+            {
+                "id": "A_club",
+                "rank": 1,
+                "name": "A",
+                "suit": "club"
+            },
+            {
+                "id": "6_spade",
+                "rank": 6,
+                "name": "6",
+                "suit": "spade"
+            },
+            {
+                "id": "2_club",
+                "rank": 2,
+                "name": "2",
+                "suit": "club"
+            },
+            {
+                "id": "5_club",
+                "rank": 5,
+                "name": "5",
+                "suit": "club"
+            },
+            {
+                "id": "8_heart",
+                "rank": 8,
+                "name": "8",
+                "suit": "heart"
+            },
+            {
+                "id": "4_spade",
+                "rank": 4,
+                "name": "4",
+                "suit": "spade"
+            },
+            {
+                "id": "K_club",
+                "rank": 13,
+                "name": "K",
+                "suit": "club"
+            },
+            {
+                "id": "10_diamond",
+                "rank": 10,
+                "name": "10",
                 "suit": "diamond"
+            },
+            {
+                "id": "3_spade",
+                "rank": 3,
+                "name": "3",
+                "suit": "spade"
             },
             {
                 "id": "J_spade",
@@ -146,9 +170,21 @@
                 "suit": "spade"
             },
             {
+                "id": "J_diamond",
+                "rank": 11,
+                "name": "J",
+                "suit": "diamond"
+            },
+            {
                 "id": "Q_diamond",
                 "rank": 12,
                 "name": "Q",
+                "suit": "diamond"
+            },
+            {
+                "id": "5_diamond",
+                "rank": 5,
+                "name": "5",
                 "suit": "diamond"
             },
             {
@@ -158,16 +194,40 @@
                 "suit": "club"
             },
             {
-                "id": "9_club",
-                "rank": 9,
-                "name": "9",
+                "id": "4_heart",
+                "rank": 4,
+                "name": "4",
+                "suit": "heart"
+            },
+            {
+                "id": "K_diamond",
+                "rank": 13,
+                "name": "K",
+                "suit": "diamond"
+            },
+            {
+                "id": "A_diamond",
+                "rank": 1,
+                "name": "A",
+                "suit": "diamond"
+            },
+            {
+                "id": "6_club",
+                "rank": 6,
+                "name": "6",
                 "suit": "club"
             },
             {
-                "id": "6_heart",
-                "rank": 6,
-                "name": "6",
-                "suit": "heart"
+                "id": "4_club",
+                "rank": 4,
+                "name": "4",
+                "suit": "club"
+            },
+            {
+                "id": "7_diamond",
+                "rank": 7,
+                "name": "7",
+                "suit": "diamond"
             },
             {
                 "id": "J_heart",
@@ -176,46 +236,22 @@
                 "suit": "heart"
             },
             {
-                "id": "8_club",
-                "rank": 8,
-                "name": "8",
-                "suit": "club"
-            },
-            {
-                "id": "4_spade",
-                "rank": 4,
-                "name": "4",
+                "id": "2_spade",
+                "rank": 2,
+                "name": "2",
                 "suit": "spade"
             },
             {
-                "id": "8_spade",
-                "rank": 8,
-                "name": "8",
-                "suit": "spade"
+                "id": "3_heart",
+                "rank": 3,
+                "name": "3",
+                "suit": "heart"
             },
             {
                 "id": "Q_heart",
                 "rank": 12,
                 "name": "Q",
                 "suit": "heart"
-            },
-            {
-                "id": "9_spade",
-                "rank": 9,
-                "name": "9",
-                "suit": "spade"
-            },
-            {
-                "id": "Q_club",
-                "rank": 12,
-                "name": "Q",
-                "suit": "club"
-            },
-            {
-                "id": "7_spade",
-                "rank": 7,
-                "name": "7",
-                "suit": "spade"
             }
         ],
         "seats": [
@@ -224,7 +260,7 @@
                 "name": "A. Phong",
                 "personality": "MAU_LIEU",
                 "avatar": "data:image\/svg+xml;utf8,<svg xmlns='http:\/\/www.w3.org\/2000\/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23c0392b' rx='10'\/><circle cx='32' cy='24' r='13' fill='%23f1c40f'\/><path d='M12 58 C12 40 22 36 32 36 C42 36 52 40 52 58 Z' fill='%232c3e50'\/><\/svg>",
-                "gold": 57180,
+                "gold": 57130,
                 "isBot": true
             },
             {
@@ -232,7 +268,7 @@
                 "name": "Phương Thảo",
                 "personality": "CAN_TRONG",
                 "avatar": "data:image\/svg+xml;utf8,<svg xmlns='http:\/\/www.w3.org\/2000\/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%2327ae60' rx='10'\/><circle cx='32' cy='24' r='13' fill='%23f5b7b1'\/><path d='M12 58 C12 40 22 36 32 36 C42 36 52 40 52 58 Z' fill='%238e44ad'\/><\/svg>",
-                "gold": 63060,
+                "gold": 62985,
                 "isBot": true
             },
             {
@@ -240,14 +276,14 @@
                 "name": "Bách Nhát Gan",
                 "personality": "NHAT_GAN",
                 "avatar": "data:image\/svg+xml;utf8,<svg xmlns='http:\/\/www.w3.org\/2000\/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%232980b9' rx='10'\/><circle cx='32' cy='24' r='13' fill='%23f39c12'\/><path d='M12 58 C12 40 22 36 32 36 C42 36 52 40 52 58 Z' fill='%2334495e'\/><\/svg>",
-                "gold": 58181,
+                "gold": 58156,
                 "isBot": true
             },
             {
                 "id": "fb_q2mlaeo",
                 "name": "Siêu Yêu Anh",
                 "avatar": "data:image\/svg+xml;utf8,<svg xmlns=\"http:\/\/www.w3.org\/2000\/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" fill=\"%2334495e\" rx=\"10\"\/><circle cx=\"32\" cy=\"24\" r=\"13\" fill=\"%23f39c12\"\/><path d=\"M12 58 C12 42 22 38 32 38 C42 38 52 42 52 58 Z\" fill=\"%23e74c3c\"\/><\/svg>",
-                "gold": 49975,
+                "gold": 49950,
                 "isBot": false
             },
             {
@@ -255,7 +291,7 @@
                 "name": "Thuần Biến Ảo",
                 "personality": "BIEN_AO",
                 "avatar": "data:image\/svg+xml;utf8,<svg xmlns='http:\/\/www.w3.org\/2000\/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%238e44ad' rx='10'\/><circle cx='32' cy='24' r='13' fill='%23f1c40f'\/><path d='M12 58 C12 40 22 36 32 36 C42 36 52 40 52 58 Z' fill='%23e67e22'\/><\/svg>",
-                "gold": 68866,
+                "gold": 69528,
                 "isBot": true
             },
             {
@@ -263,182 +299,146 @@
                 "name": "Hoàng Tân Thủ",
                 "personality": "TAN_THU",
                 "avatar": "data:image\/svg+xml;utf8,<svg xmlns='http:\/\/www.w3.org\/2000\/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23f39c12' rx='10'\/><circle cx='32' cy='24' r='13' fill='%23fad7a0'\/><path d='M12 58 C12 40 22 36 32 36 C42 36 52 40 52 58 Z' fill='%2316a085'\/><\/svg>",
-                "gold": 64784,
+                "gold": 64709,
                 "isBot": true
             }
         ],
         "hands": [
             [
                 {
-                    "id": "10_diamond",
-                    "rank": 10,
-                    "name": "10",
-                    "suit": "diamond"
-                },
-                {
-                    "id": "5_heart",
-                    "rank": 5,
-                    "name": "5",
-                    "suit": "heart"
-                },
-                {
-                    "id": "Q_spade",
-                    "rank": 12,
-                    "name": "Q",
+                    "id": "A_spade",
+                    "rank": 1,
+                    "name": "A",
                     "suit": "spade"
-                }
-            ],
-            [
-                {
-                    "id": "2_club",
-                    "rank": 2,
-                    "name": "2",
-                    "suit": "club"
                 },
                 {
                     "id": "3_diamond",
                     "rank": 3,
                     "name": "3",
                     "suit": "diamond"
-                },
-                {
-                    "id": "A_club",
-                    "rank": 1,
-                    "name": "A",
-                    "suit": "club"
-                },
-                {
-                    "id": "4_club",
-                    "rank": 4,
-                    "name": "4",
-                    "suit": "club"
                 }
             ],
             [
                 {
-                    "id": "7_club",
-                    "rank": 7,
-                    "name": "7",
-                    "suit": "club"
-                },
-                {
-                    "id": "5_spade",
-                    "rank": 5,
-                    "name": "5",
+                    "id": "9_spade",
+                    "rank": 9,
+                    "name": "9",
                     "suit": "spade"
                 },
                 {
-                    "id": "4_diamond",
-                    "rank": 4,
-                    "name": "4",
+                    "id": "8_diamond",
+                    "rank": 8,
+                    "name": "8",
                     "suit": "diamond"
                 }
             ],
             [
                 {
-                    "id": "5_diamond",
-                    "rank": 5,
-                    "name": "5",
-                    "suit": "diamond"
-                },
-                {
-                    "id": "A_spade",
-                    "rank": 1,
-                    "name": "A",
-                    "suit": "spade"
-                }
-            ],
-            [
-                {
-                    "id": "A_heart",
-                    "rank": 1,
-                    "name": "A",
+                    "id": "9_heart",
+                    "rank": 9,
+                    "name": "9",
                     "suit": "heart"
-                },
-                {
-                    "id": "10_spade",
-                    "rank": 10,
-                    "name": "10",
-                    "suit": "spade"
-                }
-            ],
-            [
-                {
-                    "id": "2_spade",
-                    "rank": 2,
-                    "name": "2",
-                    "suit": "spade"
                 },
                 {
                     "id": "10_club",
                     "rank": 10,
                     "name": "10",
                     "suit": "club"
-                },
+                }
+            ],
+            [
                 {
-                    "id": "2_diamond",
-                    "rank": 2,
-                    "name": "2",
+                    "id": "6_diamond",
+                    "rank": 6,
+                    "name": "6",
                     "suit": "diamond"
                 },
                 {
-                    "id": "K_club",
-                    "rank": 13,
-                    "name": "K",
-                    "suit": "club"
+                    "id": "A_heart",
+                    "rank": 1,
+                    "name": "A",
+                    "suit": "heart"
+                }
+            ],
+            [
+                {
+                    "id": "10_spade",
+                    "rank": 10,
+                    "name": "10",
+                    "suit": "spade"
+                },
+                {
+                    "id": "9_diamond",
+                    "rank": 9,
+                    "name": "9",
+                    "suit": "diamond"
+                }
+            ],
+            [
+                {
+                    "id": "6_heart",
+                    "rank": 6,
+                    "name": "6",
+                    "suit": "heart"
+                },
+                {
+                    "id": "2_heart",
+                    "rank": 2,
+                    "name": "2",
+                    "suit": "heart"
                 }
             ]
         ],
         "faceUpIndices": [
+            0,
             1,
             0,
             1,
             1,
-            0,
-            0
+            1
         ],
         "hasStood": [
-            true,
             false,
             false,
             false,
-            true,
-            true
+            false,
+            false,
+            false
         ],
         "hasFolded": [
             false,
             false,
-            true,
-            true,
+            false,
+            false,
             false,
             false
         ],
         "bets": [
             25,
-            0,
-            0,
-            0,
-            0,
-            0
+            25,
+            25,
+            25,
+            25,
+            25
         ],
         "totalInvested": [
-            150,
-            125,
-            50,
             25,
-            125,
-            125
+            25,
+            25,
+            25,
+            25,
+            25
         ],
         "seatActions": [
-            "Tố +1x (25 xu)",
-            "Đang suy nghĩ...",
-            "Úp Bỏ",
-            "Úp Bỏ",
-            "Theo 25 xu",
-            "Theo 25 xu"
+            "Góp sàn 25 xu",
+            "Góp sàn 25 xu",
+            "Góp sàn 25 xu",
+            "Góp sàn 25 xu",
+            "Góp sàn 25 xu",
+            "Góp sàn 25 xu"
         ],
         "hasActedThisRound": [
-            true,
+            false,
             false,
             false,
             false,
@@ -454,6 +454,6 @@
             false
         ],
         "results": null,
-        "raiseCountThisRound": 1
+        "raiseCountThisRound": 0
     }
 }
